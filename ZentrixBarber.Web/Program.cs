@@ -42,6 +42,8 @@ if (!app.Environment.IsDevelopment())
 
 app.UseStatusCodePagesWithReExecute("/Home/HttpError", "?statusCode={0}");
 
+app.UseRequestLocalization("en-US");
+
 app.UseHttpsRedirection();
 app.UseRouting();
 
