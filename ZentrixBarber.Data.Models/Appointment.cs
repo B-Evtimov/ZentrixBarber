@@ -54,5 +54,6 @@ namespace ZentrixBarber.Data.Models
 
         [ForeignKey(nameof(ClientId))]
         public virtual IdentityUser? Client { get; set; }
+        public virtual Review? Review { get; set; }
     }
 }

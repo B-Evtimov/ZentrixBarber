@@ -21,6 +21,8 @@ namespace ZentrixBarber.Data
 
         public virtual DbSet<BarberTreatment> BarberTreatments { get; set; } = null!;
 
+        public virtual DbSet<Review> Reviews { get; set; } = null!;
+
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {
             base.OnModelCreating(modelBuilder);

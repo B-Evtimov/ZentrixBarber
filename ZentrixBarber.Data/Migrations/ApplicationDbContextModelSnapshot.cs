@@ -425,6 +425,40 @@ namespace ZentrixBarber.Data.Migrations
                         });
                 });
 
+            modelBuilder.Entity("ZentrixBarber.Data.Models.Review", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<int>("AppointmentId")
+                        .HasColumnType("int")
+                        .HasComment("Identifier of the reviewed appointment");
+
+                    b.Property<string>("Comment")
+                        .HasMaxLength(500)
+                        .HasColumnType("nvarchar(500)");
+
+                    b.Property<DateTime>("CreatedOn")
+                        .HasColumnType("datetime2");
+
+                    b.Property<int>("Rating")
+                        .HasColumnType("int")
+                        .HasComment("Rating from 1 to 5 stars");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("AppointmentId")
+                        .IsUnique();
+
+                    b.ToTable("Reviews", t =>
+                        {
+                            t.HasCheckConstraint("CK_Reviews_Rating", "[Rating] BETWEEN 1 AND 5");
+                        });
+                });
+
             modelBuilder.Entity("ZentrixBarber.Data.Models.Treatment", b =>
                 {
                     b.Property<int>("Id")
@@ -654,6 +688,17 @@ namespace ZentrixBarber.Data.Migrations
                     b.Navigation("Treatment");
                 });
 
+            modelBuilder.Entity("ZentrixBarber.Data.Models.Review", b =>
+                {
+                    b.HasOne("ZentrixBarber.Data.Models.Appointment", "Appointment")
+                        .WithOne("Review")
+                        .HasForeignKey("ZentrixBarber.Data.Models.Review", "AppointmentId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Appointment");
+                });
+
             modelBuilder.Entity("ZentrixBarber.Data.Models.Treatment", b =>
                 {
                     b.HasOne("ZentrixBarber.Data.Models.TreatmentCategory", "Category")
@@ -663,6 +708,11 @@ namespace ZentrixBarber.Data.Migrations
                         .IsRequired();
 
                     b.Navigation("Category");
+                });
+
+            modelBuilder.Entity("ZentrixBarber.Data.Models.Appointment", b =>
+                {
+                    b.Navigation("Review");
                 });
 
             modelBuilder.Entity("ZentrixBarber.Data.Models.Barber", b =>

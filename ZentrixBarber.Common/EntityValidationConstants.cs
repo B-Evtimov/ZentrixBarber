@@ -42,5 +42,13 @@
             public const int OpeningHour = 9;
             public const int ClosingHour = 20;
         }
+
+
+        public static class Review
+        {
+            public const int RatingMin = 1;
+            public const int RatingMax = 5;
+            public const int CommentMaxLength = 500;
+        }
     }
 }
