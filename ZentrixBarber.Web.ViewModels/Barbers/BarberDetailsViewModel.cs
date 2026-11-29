@@ -1,4 +1,6 @@
-﻿namespace ZentrixBarber.Web.ViewModels.Barbers
+﻿using ZentrixBarber.Web.ViewModels.Reviews;
+
+namespace ZentrixBarber.Web.ViewModels.Barbers
 {
     public class BarberDetailsViewModel
     {
@@ -9,5 +11,9 @@
         public int YearsOfExperience { get; set; }
         public IEnumerable<BarberTreatmentViewModel> Treatments { get; set; }
                     = new List<BarberTreatmentViewModel>();
+        public double? AverageRating { get; set; }
+        public int ReviewsCount { get; set; }
+        public IEnumerable<ReviewViewModel> LatestReviews { get; set; }
+                    = new List<ReviewViewModel>();
     }
 }

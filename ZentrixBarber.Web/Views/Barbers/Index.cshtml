@@ -22,6 +22,17 @@ else
                         <h5 class="card-title">@barber.FullName</h5>
                         <p class="card-text">@barber.YearsOfExperience years of experience</p>
                         <p class="card-text">Offers @barber.TreatmentsCount services</p>
+                        <p class="card-text">
+                            @if (barber.AverageRating.HasValue)
+                            {
+                                <span class="zb-accent">★ @barber.AverageRating.Value.ToString("0.0")</span>
+                                <span class="text-muted small">(@barber.ReviewsCount reviews)</span>
+                            }
+                            else
+                            {
+                                <span class="text-muted small">No reviews yet</span>
+                            }
+                        </p>
                         <a asp-action="Details" asp-route-id="@barber.Id" class="btn btn-accent">View profile</a>
                     </div>
                 </div>

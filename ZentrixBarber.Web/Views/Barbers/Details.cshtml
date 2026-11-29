@@ -49,5 +49,41 @@ else
     </table>
 }
 
+<h2 class="mt-4">
+    Reviews
+    @if (Model.AverageRating.HasValue)
+    {
+        <span class="fs-5 zb-accent ms-2">★ @Model.AverageRating.Value.ToString("0.0")</span>
+        <span class="fs-6 text-muted">(@Model.ReviewsCount)</span>
+    }
+</h2>
+
+@if (!Model.LatestReviews.Any())
+{
+    <p class="text-muted">No reviews yet.</p>
+}
+else
+{
+    <div class="row row-cols-1 row-cols-md-2 g-3 mb-4">
+        @foreach (var review in Model.LatestReviews)
+        {
+            <div class="col">
+                <div class="card h-100">
+                    <div class="card-body">
+                        <div class="d-flex justify-content-between">
+                            <span class="zb-accent">@(new string('★', review.Rating))@(new string('☆', 5 - review.Rating))</span>
+                            <span class="small text-muted">@review.CreatedOn.ToString("dd.MM.yyyy")</span>
+                        </div>
+                        @if (!string.IsNullOrWhiteSpace(review.Comment))
+                        {
+                            <p class="card-text mt-2 mb-2">@review.Comment</p>
+                        }
+                        <p class="small text-muted mb-0">@review.ClientName.Split(' ')[0] &middot; @review.TreatmentName</p>
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
+}
 <a asp-action="Index" class="btn btn-outline-light">Back to all barbers</a>
 <a asp-controller="Appointments" asp-action="Create" asp-route-barberId="@Model.Id" class="btn btn-accent">Book with @Model.FullName</a>

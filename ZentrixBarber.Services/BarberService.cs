@@ -4,11 +4,13 @@ using ZentrixBarber.Services.Interfaces;
 using ZentrixBarber.Web.ViewModels.Barbers;
 using Microsoft.AspNetCore.Mvc.Rendering;
 using ZentrixBarber.Data.Models;
+using ZentrixBarber.Web.ViewModels.Reviews;
 
 namespace ZentrixBarber.Services
 {
     public class BarberService : IBarberService
     {
+        private const int LatestReviewsCount = 5;
         private readonly ApplicationDbContext dbContext;
 
 
@@ -30,15 +32,19 @@ namespace ZentrixBarber.Services
                     FullName = b.FullName,
                     ImageUrl = b.ImageUrl,
                     YearsOfExperience = b.YearsOfExperience,
-                    TreatmentsCount = b.BarberTreatments.Count
+                    TreatmentsCount = b.BarberTreatments.Count,
+                    AverageRating = b.Appointments
+                        .Where(a => a.Review != null)
+                        .Average(a => (double?)a.Review!.Rating),
+                    ReviewsCount = b.Appointments
+                        .Count(a => a.Review != null)
                 })
                 .ToListAsync();
         }
 
         public async Task<BarberDetailsViewModel?> GetBarberDetailsAsync(int id)
         {
-            return await dbContext.Barbers
-
+            BarberDetailsViewModel? model = await dbContext.Barbers
                 .AsNoTracking()
                 .Where(b => b.Id == id && b.IsActive)
                 .Select(b => new BarberDetailsViewModel
@@ -56,11 +62,34 @@ namespace ZentrixBarber.Services
                             DurationMinutes = bt.Treatment.DurationMinutes
                         })
                         .OrderBy(t => t.Name)
-                        .ToList()
+                        .ToList(),
+                    AverageRating = b.Appointments
+                        .Where(a => a.Review != null)
+                        .Average(a => (double?)a.Review!.Rating),
+                    ReviewsCount = b.Appointments
+                        .Count(a => a.Review != null)
                 })
                 .FirstOrDefaultAsync();
 
+            if (model != null)
+            {
+                model.LatestReviews = await dbContext.Reviews
+                    .AsNoTracking()
+                    .Where(r => r.Appointment.BarberId == id)
+                    .OrderByDescending(r => r.CreatedOn)
+                    .Take(LatestReviewsCount)
+                    .Select(r => new ReviewViewModel
+                    {
+                        Rating = r.Rating,
+                        Comment = r.Comment,
+                        ClientName = r.Appointment.ClientName,
+                        TreatmentName = r.Appointment.Treatment.Name,
+                        CreatedOn = r.CreatedOn
+                    })
+                    .ToListAsync();
+            }
 
+            return model;
         }
 
 
