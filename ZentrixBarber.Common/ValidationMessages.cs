@@ -8,6 +8,7 @@
         public const string InvalidEmailMessage = "Please enter a valid email address.";
         public const string InvalidPhoneMessage = "Please enter a valid phone number.";
         public const string InvalidSelectionMessage = "Please select a {0}.";
+        public const string RatingMessage = "Please choose a rating from 1 to 5 stars.";
         public const string RangeMessage = "{0} must be between {1} and {2}.";
         public const string CategoryNotFoundMessage = "The selected category does not exist.";
         public const string InvalidUrlMessage = "Please enter a valid URL starting with http:// or https://.";

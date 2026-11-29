@@ -26,6 +26,7 @@ builder.Services
 builder.Services.AddScoped<IBarberService, BarberService>();
 builder.Services.AddScoped<ITreatmentService, TreatmentService>();
 builder.Services.AddScoped<IAppointmentService, AppointmentService>();
+builder.Services.AddScoped<IReviewService, ReviewService>();
 
 builder.Services.AddControllersWithViews();
 builder.Services.AddRazorPages();
