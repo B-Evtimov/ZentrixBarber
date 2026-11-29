@@ -19,6 +19,8 @@ namespace ZentrixBarber.Common
         public const string TreatmentUpdated = "The service was updated successfully.";
         public const string TreatmentDeleted = "The service was deleted successfully.";
         public const string TreatmentHasAppointments = "This service has booked appointments and cannot be deleted.";
+        public const string ReviewCreated = "Thank you for your review!";
+        public const string ReviewNotAllowed = "You can only review your own completed appointments, once.";
 
     }
 }

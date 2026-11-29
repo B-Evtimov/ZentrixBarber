@@ -57,6 +57,14 @@ else
                                     <button type="submit" class="btn btn-sm btn-outline-danger">Cancel</button>
                                 </form>
                             }
+                            else if (appointment.Status == AppointmentStatus.Completed && !appointment.HasReview)
+                            {
+                                <a asp-controller="Reviews" asp-action="Create" asp-route-appointmentId="@appointment.Id" class="btn btn-sm btn-accent">Leave a review</a>
+                            }
+                            else if (appointment.HasReview)
+                            {
+                                <span class="small text-muted">Reviewed</span>
+                            }
                         </td>
                     </tr>
                 }

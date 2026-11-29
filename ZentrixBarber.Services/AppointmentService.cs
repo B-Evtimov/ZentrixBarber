@@ -56,7 +56,8 @@ namespace ZentrixBarber.Services
                     StartTime = a.StartTime,
                     DurationMinutes = a.Treatment.DurationMinutes,
                     Price = a.Treatment.Price,
-                    Status = a.Status
+                    Status = a.Status,
+                    HasReview = a.Review != null
                 })
                 .ToListAsync();
         }

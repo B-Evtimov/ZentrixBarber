@@ -14,5 +14,6 @@ namespace ZentrixBarber.Web.ViewModels.Appointments
         public int DurationMinutes { get; set; }
         public decimal Price { get; set; }
         public AppointmentStatus Status { get; set; }
+        public bool HasReview { get; set; }
     }
 }
