@@ -201,3 +201,16 @@ main {
     --bs-pagination-disabled-border-color: var(--zb-border);
     --bs-pagination-focus-box-shadow: 0 0 0 0.2rem rgba(201, 162, 74, 0.25);
 }
+
+
+
+.btn-outline-light {
+    --bs-btn-color: var(--zb-text);
+    --bs-btn-border-color: var(--zb-border);
+    --bs-btn-hover-color: #111;
+    --bs-btn-hover-bg: var(--zb-text);
+    --bs-btn-hover-border-color: var(--zb-text);
+    --bs-btn-active-color: #111;
+    --bs-btn-active-bg: var(--zb-text);
+    --bs-btn-active-border-color: var(--zb-text);
+}
