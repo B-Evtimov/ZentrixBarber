@@ -185,3 +185,19 @@ main {
         transition: none;
     }
 }
+
+
+.pagination {
+    --bs-pagination-color: var(--zb-text);
+    --bs-pagination-bg: var(--zb-surface);
+    --bs-pagination-border-color: var(--zb-border);
+    --bs-pagination-hover-color: var(--zb-accent);
+    --bs-pagination-hover-bg: var(--zb-surface-hover);
+    --bs-pagination-hover-border-color: var(--zb-border);
+    --bs-pagination-active-color: #111;
+    --bs-pagination-active-bg: var(--zb-accent);
+    --bs-pagination-active-border-color: var(--zb-accent);
+    --bs-pagination-disabled-bg: var(--zb-bg);
+    --bs-pagination-disabled-border-color: var(--zb-border);
+    --bs-pagination-focus-box-shadow: 0 0 0 0.2rem rgba(201, 162, 74, 0.25);
+}

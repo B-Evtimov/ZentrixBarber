@@ -1,6 +1,7 @@
 ﻿using Microsoft.AspNetCore.Mvc;
 using ZentrixBarber.Services.Interfaces;
 using ZentrixBarber.Web.ViewModels.Barbers;
+using ZentrixBarber.Web.ViewModels.Common;
 
 namespace ZentrixBarber.Web.Controllers
 {
@@ -11,13 +12,12 @@ namespace ZentrixBarber.Web.Controllers
         public BarbersController(IBarberService barberService)
         {
             this.barberService = barberService;
-
         }
 
         [HttpGet]
-        public async Task<IActionResult> Index()
+        public async Task<IActionResult> Index(int page = 1)
         {
-            IEnumerable<BarberIndexViewModel> barbers = await barberService.GetActiveBarbersAsync();
+            PaginatedList<BarberIndexViewModel> barbers = await barberService.GetActiveBarbersAsync(page);
 
             return View(barbers);
         }
@@ -32,12 +32,7 @@ namespace ZentrixBarber.Web.Controllers
                 return NotFound();
             }
 
-
             return View(model);
-
-
         }
     }
-
-
 }

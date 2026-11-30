@@ -1,10 +1,11 @@
 using ZentrixBarber.Web.ViewModels.Barbers;
+using ZentrixBarber.Web.ViewModels.Common;
 
 namespace ZentrixBarber.Services.Interfaces
 {
     public interface IBarberService
     {
-        Task<IEnumerable<BarberIndexViewModel>> GetActiveBarbersAsync();
+        Task<PaginatedList<BarberIndexViewModel>> GetActiveBarbersAsync(int page);
 
         Task<BarberDetailsViewModel?> GetBarberDetailsAsync(int id);
 

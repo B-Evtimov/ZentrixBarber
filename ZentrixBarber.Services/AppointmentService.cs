@@ -7,6 +7,9 @@ using ZentrixBarber.Services.Interfaces;
 using ZentrixBarber.Web.ViewModels.Appointments;
 using static ZentrixBarber.Common.EntityValidationConstants.Appointment;
 using static ZentrixBarber.Common.ValidationMessages;
+using ZentrixBarber.Services.Extensions;
+using ZentrixBarber.Web.ViewModels.Common;
+using static ZentrixBarber.Common.ApplicationConstants;
 
 namespace ZentrixBarber.Services
 {
@@ -19,7 +22,7 @@ namespace ZentrixBarber.Services
             this.dbContext = dbContext;
         }
 
-        public async Task<IEnumerable<AppointmentIndexViewModel>> GetUpcomingAppointmentsAsync()
+        public async Task<PaginatedList<AppointmentIndexViewModel>> GetUpcomingAppointmentsAsync(int page)
         {
             return await dbContext.Appointments
                 .AsNoTracking()
@@ -37,7 +40,7 @@ namespace ZentrixBarber.Services
                     Price = a.Treatment.Price,
                     Status = a.Status
                 })
-                .ToListAsync();
+                .ToPaginatedListAsync(page, AppointmentsPageSize);
         }
 
         public async Task<IEnumerable<AppointmentIndexViewModel>> GetClientAppointmentsAsync(string clientId)

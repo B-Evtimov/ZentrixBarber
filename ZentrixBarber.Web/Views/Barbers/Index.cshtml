@@ -1,11 +1,10 @@
-﻿@model IEnumerable<BarberIndexViewModel>
+﻿@model PaginatedList<BarberIndexViewModel>
 
 @{
     ViewData["Title"] = "Our Barbers";
 }
 
 <h1 class="mb-4">@ViewData["Title"]</h1>
-
 
 @if (!Model.Any())
 {
@@ -40,3 +39,5 @@ else
         }
     </div>
 }
+
+<partial name="_Pagination" model="Model" />

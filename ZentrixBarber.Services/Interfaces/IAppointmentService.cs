@@ -1,11 +1,12 @@
 using ZentrixBarber.Data.Models.Enums;
 using ZentrixBarber.Web.ViewModels.Appointments;
+using ZentrixBarber.Web.ViewModels.Common;
 
 namespace ZentrixBarber.Services.Interfaces
 {
     public interface IAppointmentService
     {
-        Task<IEnumerable<AppointmentIndexViewModel>> GetUpcomingAppointmentsAsync();
+        Task<PaginatedList<AppointmentIndexViewModel>> GetUpcomingAppointmentsAsync(int page);
 
         Task<IEnumerable<AppointmentIndexViewModel>> GetClientAppointmentsAsync(string clientId);
 

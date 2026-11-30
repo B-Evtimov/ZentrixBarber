@@ -5,6 +5,9 @@ using ZentrixBarber.Web.ViewModels.Barbers;
 using Microsoft.AspNetCore.Mvc.Rendering;
 using ZentrixBarber.Data.Models;
 using ZentrixBarber.Web.ViewModels.Reviews;
+using ZentrixBarber.Services.Extensions;
+using ZentrixBarber.Web.ViewModels.Common;
+using static ZentrixBarber.Common.ApplicationConstants;
 
 namespace ZentrixBarber.Services
 {
@@ -20,7 +23,7 @@ namespace ZentrixBarber.Services
 
         }
 
-        public async Task<IEnumerable<BarberIndexViewModel>> GetActiveBarbersAsync()
+        public async Task<PaginatedList<BarberIndexViewModel>> GetActiveBarbersAsync(int page)
         {
             return await dbContext.Barbers
                 .AsNoTracking()
@@ -39,7 +42,7 @@ namespace ZentrixBarber.Services
                     ReviewsCount = b.Appointments
                         .Count(a => a.Review != null)
                 })
-                .ToListAsync();
+                .ToPaginatedListAsync(page, BarbersPageSize);
         }
 
         public async Task<BarberDetailsViewModel?> GetBarberDetailsAsync(int id)
