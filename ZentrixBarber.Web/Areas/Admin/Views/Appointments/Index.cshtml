@@ -1,7 +1,8 @@
-@model PaginatedList<AppointmentIndexViewModel>
-
+@model AdminAppointmentsViewModel
 @{
-    ViewData["Title"] = "Upcoming Appointments";
+    ViewData["Title"] = "Appointments";
+    AppointmentFilterViewModel filter = Model.Filter;
+    bool isFiltered = !string.IsNullOrEmpty(filter.SearchTerm) || filter.Status.HasValue || filter.Date.HasValue;
 }
 
 <div class="d-flex justify-content-between align-items-center mb-4">
@@ -9,9 +10,41 @@
     <a asp-area="" asp-controller="Appointments" asp-action="Create" class="btn btn-accent">Book an appointment</a>
 </div>
 
-@if (!Model.Any())
+<form asp-action="Index" method="get" class="row g-2 align-items-end mb-4">
+    <div class="col-md-4">
+        <label for="SearchTerm" class="form-label">Client name or phone</label>
+        <input type="search" id="SearchTerm" name="SearchTerm" value="@filter.SearchTerm" class="form-control" maxlength="50" />
+    </div>
+    <div class="col-md-3">
+        <label for="Status" class="form-label">Status</label>
+        <select id="Status" name="Status" class="form-select">
+            <option value="">All statuses</option>
+            @foreach (AppointmentStatus status in Enum.GetValues<AppointmentStatus>())
+            {
+                <option value="@status" selected="@(filter.Status == status)">@status</option>
+            }
+        </select>
+    </div>
+    <div class="col-md-3">
+        <label for="Date" class="form-label">Date</label>
+        <input type="date" id="Date" name="Date" value="@filter.Date?.ToString("yyyy-MM-dd")" class="form-control" />
+    </div>
+    <div class="col-md-2 d-flex gap-2">
+        <button type="submit" class="btn btn-accent flex-grow-1">Filter</button>
+        @if (isFiltered)
+        {
+            <a asp-action="Index" class="btn btn-outline-light">Clear</a>
+        }
+    </div>
+</form>
+
+<p class="small text-muted mb-3">
+    @(filter.Date.HasValue ? $"Showing appointments on {filter.Date.Value:dd.MM.yyyy}." : "Showing upcoming appointments.")
+</p>
+
+@if (!Model.Appointments.Any())
 {
-    <p class="text-muted">There are no upcoming appointments.</p>
+    <p class="text-muted">No appointments match the selected filters.</p>
 }
 else
 {
@@ -25,14 +58,11 @@ else
                     <th>Service</th>
                     <th>Price</th>
                     <th>Status</th>
-
                     <th class="text-end">Actions</th>
-
-
                 </tr>
             </thead>
             <tbody>
-                @foreach (var appointment in Model)
+                @foreach (var appointment in Model.Appointments)
                 {
                     string badgeClass = appointment.Status switch
                     {
@@ -56,7 +86,6 @@ else
                         <td>@appointment.TreatmentName</td>
                         <td>@appointment.Price.ToString("F2") €</td>
                         <td><span class="badge @badgeClass">@appointment.Status</span></td>
-
                         <td class="text-end text-nowrap">
                             <a asp-action="Details" asp-route-id="@appointment.Id" class="btn btn-sm btn-outline-light">Details</a>
                             @if (appointment.Status == AppointmentStatus.Pending || appointment.Status == AppointmentStatus.Confirmed)
@@ -64,8 +93,6 @@ else
                                 <a asp-action="Edit" asp-route-id="@appointment.Id" class="btn btn-sm btn-accent">Edit</a>
                             }
                         </td>
-
-
                     </tr>
                 }
             </tbody>
@@ -73,4 +100,4 @@ else
     </div>
 }
 
-<partial name="_Pagination" model="Model" />
+<partial name="_Pagination" model="Model.Appointments" />

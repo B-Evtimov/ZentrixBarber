@@ -21,11 +21,11 @@ namespace ZentrixBarber.Web.Areas.Admin.Controllers
         }
 
         [HttpGet]
-        public async Task<IActionResult> Index(int page = 1)
+        public async Task<IActionResult> Index([FromQuery] AppointmentFilterViewModel filter, int page = 1)
         {
-            PaginatedList<AppointmentIndexViewModel> appointments = await appointmentService.GetUpcomingAppointmentsAsync(page);
+            AdminAppointmentsViewModel model = await appointmentService.GetFilteredAppointmentsAsync(filter, page);
 
-            return View(appointments);
+            return View(model);
         }
 
 

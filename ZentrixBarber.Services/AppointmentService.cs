@@ -22,11 +22,43 @@ namespace ZentrixBarber.Services
             this.dbContext = dbContext;
         }
 
-        public async Task<PaginatedList<AppointmentIndexViewModel>> GetUpcomingAppointmentsAsync(int page)
+        public async Task<AdminAppointmentsViewModel> GetFilteredAppointmentsAsync(AppointmentFilterViewModel filter, int page)
         {
-            return await dbContext.Appointments
-                .AsNoTracking()
-                .Where(a => a.StartTime >= DateTime.Today)
+            IQueryable<Appointment> query = dbContext.Appointments
+                .AsNoTracking();
+
+            if (filter.Date.HasValue)
+            {
+                DateTime dayStart = filter.Date.Value.Date;
+                DateTime dayEnd = dayStart.AddDays(1);
+
+                query = query.Where(a => a.StartTime >= dayStart && a.StartTime < dayEnd);
+            }
+            else
+            {
+                query = query.Where(a => a.StartTime >= DateTime.Today);
+            }
+
+            if (filter.Status.HasValue)
+            {
+                query = query.Where(a => a.Status == filter.Status.Value);
+            }
+
+            if (!string.IsNullOrWhiteSpace(filter.SearchTerm))
+            {
+                string term = filter.SearchTerm.Trim();
+
+                if (term.Length > SearchTermMaxLength)
+                {
+                    term = term.Substring(0, SearchTermMaxLength);
+                }
+
+                filter.SearchTerm = term;
+
+                query = query.Where(a => a.ClientName.Contains(term) || a.ClientPhone.Contains(term));
+            }
+
+            PaginatedList<AppointmentIndexViewModel> appointments = await query
                 .OrderBy(a => a.StartTime)
                 .Select(a => new AppointmentIndexViewModel
                 {
@@ -41,6 +73,12 @@ namespace ZentrixBarber.Services
                     Status = a.Status
                 })
                 .ToPaginatedListAsync(page, AppointmentsPageSize);
+
+            return new AdminAppointmentsViewModel
+            {
+                Filter = filter,
+                Appointments = appointments
+            };
         }
 
         public async Task<IEnumerable<AppointmentIndexViewModel>> GetClientAppointmentsAsync(string clientId)

@@ -6,7 +6,7 @@ namespace ZentrixBarber.Services.Interfaces
 {
     public interface IAppointmentService
     {
-        Task<PaginatedList<AppointmentIndexViewModel>> GetUpcomingAppointmentsAsync(int page);
+        Task<AdminAppointmentsViewModel> GetFilteredAppointmentsAsync(AppointmentFilterViewModel filter, int page);
 
         Task<IEnumerable<AppointmentIndexViewModel>> GetClientAppointmentsAsync(string clientId);
 
