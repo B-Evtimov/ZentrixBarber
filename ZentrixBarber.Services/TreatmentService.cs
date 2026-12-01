@@ -4,6 +4,7 @@ using ZentrixBarber.Services.Interfaces;
 using ZentrixBarber.Web.ViewModels.Treatments;
 using Microsoft.AspNetCore.Mvc.Rendering;
 using ZentrixBarber.Data.Models;
+using static ZentrixBarber.Common.ApplicationConstants;
 
 namespace ZentrixBarber.Services
 {
@@ -16,16 +17,33 @@ namespace ZentrixBarber.Services
             this.dbContext = dbContext;
         }
 
-        public async Task<IEnumerable<TreatmentCategoryViewModel>> GetTreatmentsByCategoryAsync()
+        public async Task<TreatmentSearchViewModel> SearchTreatmentsAsync(string? searchTerm, int? categoryId)
         {
-            return await dbContext.TreatmentCategories
-                .AsNoTracking()
+            string? term = string.IsNullOrWhiteSpace(searchTerm) ? null : searchTerm.Trim();
+
+            if (term != null && term.Length > SearchTermMaxLength)
+            {
+                term = term.Substring(0, SearchTermMaxLength);
+            }
+
+            IQueryable<TreatmentCategory> categoriesQuery = dbContext.TreatmentCategories
+                .AsNoTracking();
+
+            if (categoryId.HasValue)
+            {
+                categoriesQuery = categoriesQuery.Where(c => c.Id == categoryId.Value);
+            }
+
+            List<TreatmentCategoryViewModel> categories = await categoriesQuery
                 .OrderBy(c => c.Id)
                 .Select(c => new TreatmentCategoryViewModel
                 {
                     Name = c.Name,
                     Description = c.Description,
                     Treatments = c.Treatments
+                        .Where(t => term == null
+                                 || t.Name.Contains(term)
+                                 || (t.Description != null && t.Description.Contains(term)))
                         .OrderBy(t => t.Price)
                         .Select(t => new TreatmentCardViewModel
                         {
@@ -38,6 +56,24 @@ namespace ZentrixBarber.Services
                         .ToList()
                 })
                 .ToListAsync();
+
+            return new TreatmentSearchViewModel
+            {
+                SearchTerm = term,
+                CategoryId = categoryId,
+                CategoryOptions = await dbContext.TreatmentCategories
+                    .AsNoTracking()
+                    .OrderBy(c => c.Name)
+                    .Select(c => new SelectListItem
+                    {
+                        Value = c.Id.ToString(),
+                        Text = c.Name
+                    })
+                    .ToListAsync(),
+                Categories = categories
+                    .Where(c => c.Treatments.Any())
+                    .ToList()
+            };
         }
 
 

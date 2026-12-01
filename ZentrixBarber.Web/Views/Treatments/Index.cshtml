@@ -1,12 +1,39 @@
-﻿@model IEnumerable<TreatmentCategoryViewModel>
-
+﻿@model TreatmentSearchViewModel
 @{
     ViewData["Title"] = "Services & Prices";
+    bool isFiltered = !string.IsNullOrEmpty(Model.SearchTerm) || Model.CategoryId.HasValue;
 }
 
 <h1 class="mb-4">@ViewData["Title"]</h1>
 
-@foreach (var category in Model)
+<form asp-action="Index" method="get" class="row g-2 align-items-end mb-5">
+    <div class="col-md-6">
+        <label for="searchTerm" class="form-label">Search</label>
+        <input type="search" id="searchTerm" name="searchTerm" value="@Model.SearchTerm" class="form-control"
+               placeholder="e.g. fade, beard, shave" maxlength="50" />
+    </div>
+    <div class="col-md-4">
+        <label for="categoryId" class="form-label">Category</label>
+        <select id="categoryId" name="categoryId" class="form-select"
+                asp-items="@(new SelectList(Model.CategoryOptions, "Value", "Text", Model.CategoryId))">
+            <option value="">All categories</option>
+        </select>
+    </div>
+    <div class="col-md-2 d-flex gap-2">
+        <button type="submit" class="btn btn-accent flex-grow-1">Search</button>
+        @if (isFiltered)
+        {
+            <a asp-action="Index" class="btn btn-outline-light">Clear</a>
+        }
+    </div>
+</form>
+
+@if (!Model.Categories.Any())
+{
+    <p class="text-muted">No services match your search.</p>
+}
+
+@foreach (var category in Model.Categories)
 {
     <section class="mb-5">
         <h2>@category.Name</h2>

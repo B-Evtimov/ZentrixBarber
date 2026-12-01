@@ -11,5 +11,7 @@
         public const int AppointmentsPageSize = 10;
 
         public const int BarbersPageSize = 6;
+
+        public const int SearchTermMaxLength = 50;
     }
 }

@@ -15,11 +15,11 @@ namespace ZentrixBarber.Web.Controllers
         }
 
         [HttpGet]
-        public async Task<IActionResult> Index()
+        public async Task<IActionResult> Index(string? searchTerm, int? categoryId)
         {
-            IEnumerable<TreatmentCategoryViewModel> categories = await treatmentService.GetTreatmentsByCategoryAsync();
+            TreatmentSearchViewModel model = await treatmentService.SearchTreatmentsAsync(searchTerm, categoryId);
 
-            return View(categories);
+            return View(model);
         }
 
 
